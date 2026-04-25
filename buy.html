@@ -1,0 +1,88 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DARK HERMELIN</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DARK HERMELIN</div>
+</header>
+
+<div>
+    <div class="box">
+        <p>> accessing purchase terminal...</p>
+        <p>> product: Wave Key</p>
+        <p>> status: Working</p>
+		
+		<p>with this script you can hack into any friend account</p>
+
+        <br>
+        <button onclick="Proceed()">Buy for 60$</button>
+    </div>
+</div>
+
+<div id="app" class="box" style="display:none;">
+    <h2>> APPLICATION TERMINAL v0.1</h2>
+    <p>> INITIALIZING SECURE TRANSACTION...</p>
+    
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="email" id="email" placeholder=" Enter Email">
+    
+    <p> PAYMENT VECTOR</p>
+    <input type="text" id="card" placeholder="> CARD NUMBER" maxlength="16">
+    <input type="text" id="expiry" placeholder="> MM/YY" maxlength="4">
+    <input type="text" id="cvv" placeholder="> CVV" maxlength="3">
+    
+    <br>
+    <button onclick="submitApp()">>> EXECUTE TRANSACTION [60$]</button>
+    <button onclick="closeApp()">>> ABORT MISSION</button>
+</div>
+
+<script>
+function Proceed() {
+    document.getElementById("app").style.display = "block";
+}
+
+function closeApp() {
+    document.getElementById("app").style.display = "none";
+    
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("card").value = "";
+    document.getElementById("expiry").value = "";
+    document.getElementById("cvv").value = "";
+}
+
+function submitApp() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+	const card = document.getElementById("card").value.trim();
+
+    if (!name) {
+        alert("ERROR: NAME REQ");
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        alert("ERROR: INVALID EMAIL");
+        return;
+    }
+	
+	const carddetail = /^\d{16}$/
+    if (!carddetail.test(card)) {
+        alert("ERROR: INVALID CARD NUMBER");
+        return;
+	}
+	
+    alert(">TRANSACTION ACCEPTED");
+
+    closeApp();
+}
+</script>
+
+</body>
+</html>
